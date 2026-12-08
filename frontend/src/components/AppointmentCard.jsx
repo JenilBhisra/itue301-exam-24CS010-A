@@ -43,26 +43,22 @@ export default function AppointmentCard({
         </div>
       </div>
 
-      <div className="appointment-doctor">{doctorName}</div>
+      <div>
+        <div className="appointment-date-hero">{formatDateDDMMYYYY(date)}</div>
+        <div className="appointment-doctor">{doctorName}</div>
+      </div>
 
       <div className="appointment-meta">
-        <div>
-          Date: <strong>{formatDateDDMMYYYY(date)}</strong>
-        </div>
-        <div>
-          Slot: <strong>{timeSlot}</strong>
-        </div>
-        <div>
-          Visit: <strong>{visitType}</strong>
-        </div>
+        <span>Slot: <strong>{timeSlot}</strong></span>
+        <span>Visit: <strong>{visitType}</strong></span>
       </div>
 
       <div className="appointment-footer">
-        <span className="fee-text">Fee: ₹{fee}</span>
+        <span className="fee-text">₹{fee}</span>
         {status === 'booked' && (
           <button
             type="button"
-            className="btn btn-danger btn-sm"
+            className="btn btn-danger-outline btn-sm"
             onClick={() => onCancel(appointmentNo)}
           >
             Cancel

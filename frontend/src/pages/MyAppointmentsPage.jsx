@@ -52,6 +52,11 @@ export default function MyAppointmentsPage() {
     const target = appointments.find((item) => item.appointmentNo === appointmentNo);
     if (!target) return;
 
+    const confirmed = window.confirm(
+      `Are you sure you want to cancel appointment ${appointmentNo}?`
+    );
+    if (!confirmed) return;
+
     try {
       const res = await apiRequest(`/appointments/${target._id}/cancel`, {
         method: 'PATCH',
@@ -81,44 +86,52 @@ export default function MyAppointmentsPage() {
   return (
     <div>
       <div className="page-header">
+        <span className="eyebrow">Patient Schedule</span>
         <h1>My Appointments</h1>
-        <p>Track, filter, and manage your scheduled clinic consultations</p>
+        <p>Track, filter, and manage your scheduled clinic consultations.</p>
       </div>
 
-      <div className="filters-bar">
-        <div className="filter-item">
-          <label htmlFor="statusFilter" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
-            Filter by Status
-          </label>
-          <select
-            id="statusFilter"
-            className="form-control"
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-          >
-            <option value="All">All</option>
-            <option value="booked">booked</option>
-            <option value="checked-in">checked-in</option>
-            <option value="in-consultation">in-consultation</option>
-            <option value="completed">completed</option>
-            <option value="cancelled">cancelled</option>
-          </select>
+      <div className="toolbar">
+        <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+          Showing <strong>{filteredAppointments.length}</strong> of{' '}
+          <strong>{appointments.length}</strong> appointments
         </div>
 
-        <div className="filter-item">
-          <label htmlFor="visitTypeFilter" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
-            Filter by Visit Type
-          </label>
-          <select
-            id="visitTypeFilter"
-            className="form-control"
-            value={visitTypeFilter}
-            onChange={(e) => setVisitTypeFilter(e.target.value)}
-          >
-            <option value="All">All</option>
-            <option value="in-person">in-person</option>
-            <option value="video">video</option>
-          </select>
+        <div className="filters-compact">
+          <div className="filter-select-wrap">
+            <label htmlFor="statusFilter" className="eyebrow" style={{ marginBottom: '4px' }}>
+              Status
+            </label>
+            <select
+              id="statusFilter"
+              className="form-control"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+            >
+              <option value="All">All</option>
+              <option value="booked">booked</option>
+              <option value="checked-in">checked-in</option>
+              <option value="in-consultation">in-consultation</option>
+              <option value="completed">completed</option>
+              <option value="cancelled">cancelled</option>
+            </select>
+          </div>
+
+          <div className="filter-select-wrap">
+            <label htmlFor="visitTypeFilter" className="eyebrow" style={{ marginBottom: '4px' }}>
+              Visit Type
+            </label>
+            <select
+              id="visitTypeFilter"
+              className="form-control"
+              value={visitTypeFilter}
+              onChange={(e) => setVisitTypeFilter(e.target.value)}
+            >
+              <option value="All">All</option>
+              <option value="in-person">in-person</option>
+              <option value="video">video</option>
+            </select>
+          </div>
         </div>
       </div>
 
