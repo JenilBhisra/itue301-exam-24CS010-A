@@ -1,0 +1,5 @@
+HTTP 400
+{
+  "success": false,
+  "message": "Appointment date cannot be in the past."
+}

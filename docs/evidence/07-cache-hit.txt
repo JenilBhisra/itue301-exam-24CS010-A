@@ -1,0 +1,37 @@
+HTTP 200
+X-Cache: HIT
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "6b17c61607454dbcb540f1e1",
+      "name": "Dr. Aarav Shah",
+      "specialization": "General Physician",
+      "__v": 0,
+      "consultationFee": 500,
+      "createdAt": "2026-12-08T08:56:15.653Z",
+      "isAvailable": true,
+      "updatedAt": "2026-12-08T09:02:40.657Z"
+    },
+    {
+      "_id": "6b17c61607454dbcb540f1e2",
+      "name": "Dr. Meera Patel",
+      "specialization": "Dermatologist",
+      "__v": 0,
+      "consultationFee": 800,
+      "createdAt": "2026-12-08T08:56:15.729Z",
+      "isAvailable": true,
+      "updatedAt": "2026-12-08T09:00:17.050Z"
+    },
+    {
+      "_id": "6b17c61607454dbcb540f1e3",
+      "name": "Dr. Rohan Desai",
+      "specialization": "Cardiologist",
+      "__v": 0,
+      "consultationFee": 1200,
+      "createdAt": "2026-12-08T08:56:15.806Z",
+      "isAvailable": false,
+      "updatedAt": "2026-12-08T08:56:15.806Z"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+HTTP 409
+{
+  "success": false,
+  "message": "This time slot is already booked for the selected doctor."
+}

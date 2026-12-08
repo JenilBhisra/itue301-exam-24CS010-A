@@ -1,0 +1,3 @@
+[REMINDER] start | 2026-12-08T09:00:17.434Z | appointmentNo=MS417379996 | doctor=Dr. Aarav Shah | date=2027-01-11 | slot=09:00
+[POST] [/api/v1/appointments] [201] [171 ms]
+[REMINDER] done | 2026-12-08T09:00:19.435Z | appointmentNo=MS417379996 | simulated SMS reminder queued

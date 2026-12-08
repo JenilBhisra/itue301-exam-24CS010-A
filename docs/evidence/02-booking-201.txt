@@ -1,0 +1,18 @@
+HTTP 201
+{
+  "success": true,
+  "data": {
+    "appointmentNo": "MS561358428",
+    "patientId": "6b17c61607454dbcb540f1e4",
+    "doctorId": "6b17c61607454dbcb540f1e1",
+    "date": "2027-03-10T00:00:00.000Z",
+    "timeSlot": "10:30",
+    "visitType": "video",
+    "fee": 400,
+    "status": "booked",
+    "_id": "6b17c7b141c85caf19bee065",
+    "createdAt": "2026-12-08T09:02:41.359Z",
+    "updatedAt": "2026-12-08T09:02:41.359Z",
+    "__v": 0
+  }
+}
