@@ -142,14 +142,6 @@ async function cancelAppointment(req, res, next) {
       });
     }
 
-    const doctor = await resolveDoctorForUser(req.user.id);
-    if (!doctor || appointment.doctorId.toString() !== doctor._id.toString()) {
-      return res.status(403).json({
-        success: false,
-        message: 'You are not authorized to update another doctor\'s appointment.'
-      });
-    }
-
     if (appointment.patientId.toString() !== req.user.id) {
       return res.status(403).json({
         success: false,
