@@ -47,6 +47,8 @@ async function seed() {
     const patientPassword = await bcrypt.hash('Patient@123', 10);
     const doctorPassword = await bcrypt.hash('Doctor@123', 10);
 
+    const aaravDoc = await Doctor.findOne({ name: 'Dr. Aarav Shah' });
+
     const demoUsers = [
       {
         name: 'Aanya Mehta',
@@ -67,7 +69,8 @@ async function seed() {
         email: 'doctor@medislot.local',
         password: doctorPassword,
         phone: '9876543212',
-        role: 'doctor'
+        role: 'doctor',
+        doctorId: aaravDoc ? aaravDoc._id : null
       }
     ];
 

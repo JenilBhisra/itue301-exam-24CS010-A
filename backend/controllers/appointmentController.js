@@ -1,5 +1,6 @@
 const Appointment = require('../models/Appointment');
 const Doctor = require('../models/Doctor');
+const User = require('../models/User');
 const appointmentEvents = require('../events/appointmentEvents');
 
 const ALLOWED_NEXT_STATUS = {
@@ -97,15 +98,33 @@ async function getMyAppointments(req, res, next) {
   }
 }
 
+async function resolveDoctorForUser(userId) {
+  const user = await User.findById(userId).lean();
+  if (!user) return null;
+  if (user.doctorId) {
+    return Doctor.findById(user.doctorId).lean();
+  }
+  return Doctor.findOne({ name: user.name }).lean();
+}
+
 async function getDoctorAppointments(req, res, next) {
   try {
-    const appointments = await Appointment.find()
+    const doctor = await resolveDoctorForUser(req.user.id);
+    if (!doctor) {
+      return res.status(404).json({
+        success: false,
+        message: 'Doctor profile not found for this account.'
+      });
+    }
+
+    const appointments = await Appointment.find({ doctorId: doctor._id })
       .populate('doctorId', 'name specialization')
       .populate('patientId', 'name email')
       .sort({ date: -1, timeSlot: 1 });
 
     return res.status(200).json({
       success: true,
+      doctor,
       data: appointments
     });
   } catch (err) {
@@ -120,6 +139,14 @@ async function cancelAppointment(req, res, next) {
       return res.status(404).json({
         success: false,
         message: 'Appointment not found.'
+      });
+    }
+
+    const doctor = await resolveDoctorForUser(req.user.id);
+    if (!doctor || appointment.doctorId.toString() !== doctor._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: 'You are not authorized to update another doctor\'s appointment.'
       });
     }
 
@@ -159,6 +186,14 @@ async function updateAppointmentStatus(req, res, next) {
       return res.status(404).json({
         success: false,
         message: 'Appointment not found.'
+      });
+    }
+
+    const doctor = await resolveDoctorForUser(req.user.id);
+    if (!doctor || appointment.doctorId.toString() !== doctor._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: 'You are not authorized to update another doctor\'s appointment.'
       });
     }
 
